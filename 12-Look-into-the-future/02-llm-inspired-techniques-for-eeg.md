@@ -24,6 +24,12 @@ Instruction tuning can inspire task and context conditioning, but an instruction
 
 **Figure 12.3: Task-conditioned EEG inference.** Task and context conditioning can specialize a shared encoder for bounded objectives while keeping uncertainty, abstention, calibration, and safety constraints visible.
 
+## Unified Single-Pass Decision Models
+
+A useful extension of task conditioning is to make the requested output type explicit alongside the EEG window. Rather than generating free-form text, a single model can return a candidate distribution for a choice, a probability for a proposition, or a distribution and expectation over ordered score levels. This gives downstream systems a typed interface for calibration, abstention, and decision-making while avoiding the extra decoding latency and ambiguity of generated answers.
+
+EEG-Jev is a recent example of this approach. It jointly trains one model for multiple EEG decision formats and reports held-out evaluations across 35 public sources, including motor imagery, sleep staging, seizure detection, and pain ratings. The paper also reports improved calibration after prior correction and temperature scaling, and lower batch-1 latency than a matched-backbone generative comparator. These results motivate testing unified decision interfaces, but do not by themselves establish robust cross-device or cross-population generalization. Future evaluations should disclose split construction and per-source results, and compare the model with task-specific, context-only, and EEG-only baselines under realistic signal-quality and calibration shifts.
+
 ## Retrieval, Memory, and Tool Use
 
 Retrieval-augmented applications suggest ways to use validated context without forcing all knowledge into model parameters. An EEG system could retrieve consented calibration examples, device configuration, task history, confirmed user preferences, or prior model versions. Neural histories and derived embeddings are sensitive biometric data, so retrieval requires purpose limitation, access control, retention rules, and behavior under revoked consent.
@@ -48,7 +54,7 @@ A model that produces fluent explanations or strong pretraining scores has not d
 
 ## Summary
 
-LLM-inspired techniques can provide reusable design patterns for EEG: structured signal interfaces, scalable self-supervision, task conditioning, consent-aware retrieval, tool use, and multimodal grounding. They must be adapted to the measurement properties and ethical boundaries of EEG rather than copied as if neural recordings were language.
+LLM-inspired techniques can provide reusable design patterns for EEG: structured signal interfaces, scalable self-supervision, task conditioning, typed single-pass decision outputs, consent-aware retrieval, tool use, and multimodal grounding. They must be adapted to the measurement properties and ethical boundaries of EEG rather than copied as if neural recordings were language.
 
 ## References
 
@@ -56,3 +62,4 @@ LLM-inspired techniques can provide reusable design patterns for EEG: structured
 - Kostas, D., Aroca-Ouellette, S., and Rudzicz, F. (2021). BENDR: Using transformers and a contrastive self-supervised learning task to learn from massive amounts of EEG data. *Frontiers in Human Neuroscience*, 15, 653659.
 - Lewis, P., Perez, E., Piktus, A., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. *Advances in Neural Information Processing Systems*.
 - Ouyang, L., Wu, J., Jiang, X., et al. (2022). Training language models to follow instructions with human feedback. arXiv:2203.02155.
+- Zhu, Z., Zhang, H., Ren, Y., et al. (2026). EEG-Jev: A unified single-pass decision model for EEG. arXiv:2611.31875. https://arxiv.org/abs/2611.31875

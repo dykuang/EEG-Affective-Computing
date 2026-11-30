@@ -56,6 +56,12 @@ The decoder must supply the estimate and uncertainty; the LLM should not invent 
 
 Generative models can help construct masked-signal tasks, augment rare recording conditions, or distil a large offline model into a compact wearable model. LLM-style synthetic instruction or annotation generation can help document protocols and draft hypotheses, but generated labels are not ground truth. Never use an LLM-generated affect label as an unquestioned replacement for self-report, behavioral evidence, or a validated annotation protocol.
 
+### 7. Unified Single-Pass Decision Models
+
+Not every EEG task needs a generative model or a free-form explanation. A decision model can take an EEG window together with a question and answer specification, then return a typed result in one forward pass: a candidate distribution for choices, a proposition probability for yes/no questions, or an ordered-level distribution and expectation for scores. This makes the output contract explicit and supports downstream calibration and evaluation without asking a language model to interpret generated text.
+
+EEG-Jev is a recent example, reporting one jointly trained model evaluated across held-out splits from 35 public sources, including motor imagery, sleep staging, seizure detection, and pain ratings. The authors report task-specific predictive results, improved probability calibration after prior correction and temperature scaling, and lower batch-1 latency than a matched-backbone generative comparator. These are paper-reported results, not evidence that a single model transfers reliably to every device, population, or deployment; check split design, per-dataset performance, calibration, and signal-quality failure cases before use.
+
 ## What Is Promising, What Needs Caution
 
 | Technique | Plausible EEG contribution | Required evidence | Main failure mode |
@@ -67,6 +73,7 @@ Generative models can help construct masked-signal tasks, augment rare recording
 | RAG | Safer, better grounded explanations | Provenance, access-control, and privacy audit | Leaking biometric or behavioral history |
 | Tool use | Auditable, bounded assistance | Action logs, confirmation rate, and safety tests | Letting free text bypass control policy |
 | Generative augmentation | Coverage of documented nuisance conditions | Downstream performance on untouched real data | Synthetic artifacts or label amplification |
+| Unified single-pass decision models | Typed choice, proposition, or ordered-score outputs | Per-source transfer, calibration, and latency evaluation | Assuming a shared output interface guarantees cross-domain validity |
 
 ## Core Challenges
 
@@ -105,3 +112,4 @@ The near-term opportunity is not a general-purpose thought-to-text model. It is 
 - Lewis, P., Perez, E., Piktus, A., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems, 33.
 - Hu, E. J., Shen, Y., Wallis, P., et al. (2022). LoRA: Low-rank adaptation of large language models. International Conference on Learning Representations.
 - Yuste, R., Goering, S., Arcas, B. A. y., et al. (2017). Four ethical priorities for neurotechnologies and AI. Nature, 551, 159-163.
+- Zhu, Z., Zhang, H., Ren, Y., et al. (2026). EEG-Jev: A unified single-pass decision model for EEG. arXiv:2611.31875. https://arxiv.org/abs/2611.31875
