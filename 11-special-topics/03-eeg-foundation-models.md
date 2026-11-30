@@ -67,6 +67,12 @@ Representation learning for affective EEG provides an important bridge between t
 
 This connection also clarifies the boundary between the two ideas. Affective representation learning may use labels and target emotion structure, whereas a foundation model is expected to support a wider range of downstream tasks and domains. An EMOD-like affective encoder could serve as an initialization, an adapter, or an affect-specific branch of a larger foundation model, but transfer claims still require subject-, dataset-, and task-disjoint evaluation where appropriate. The representation should be tested with frozen probing, low-label adaptation, and robustness analyses rather than inferred from one benchmark score.
 
+### Recent Models and Evidence
+
+Recent work has begun to address scale and heterogeneity directly. [REVE](https://doi.org/10.52202/085713-0760), published at NeurIPS 2025, uses a four-dimensional positional encoding to accommodate different electrode arrangements and signal lengths. Its masked-autoencoding pretraining spans 92 datasets, more than 60,000 hours, and about 25,000 subjects; the authors report results across ten downstream tasks, including emotion recognition. [EEGMamba](https://doi.org/10.1016/j.neunet.2025.107816) explores a different backbone, using Mamba to model spatiotemporal EEG patches and pretraining on 16,724 hours from five datasets. These studies illustrate both a push toward broader pretraining data and continued exploration of architectures beyond Transformers.
+
+Work closer to affective computing includes [UniNeuro](https://doi.org/10.1145/3767308.3836038), published at ACM Multimedia 2026. It combines heterogeneous-task pretraining with task-conditioned experts and reports results on six tasks after pretraining on more than 10,000 hours of EEG. In parallel, [EMOD](https://doi.org/10.1609/aaai.v40i21.38796) uses emotion labels from eight public datasets to learn a shared valence-arousal representation. EMOD is therefore a useful example of cross-dataset affective representation learning, but its label-guided objective and emotion-specific scope distinguish it from a general-purpose EEG foundation model.
+
 ### Generative Pretraining
 
 Generative models such as VAEs, autoregressive models, diffusion models, or masked autoencoders can learn compressed latent spaces or plausible signal priors. For affective applications, generative pretraining may be useful for denoising, missing-channel imputation, uncertainty estimation, and adaptation to low-resource downstream tasks.
@@ -85,7 +91,7 @@ There is no single agreed-upon architecture for EEG foundation models, but sever
 - **Multi-resolution processing**: EEG contains useful structure at multiple temporal scales, from fast oscillations to slow state evolution.
 - **Adapter layers**: Lightweight task-specific modules can make downstream transfer cheaper than full fine-tuning.
 
-For affective EEG, architecture choice should be guided less by trend-following and more by whether the model can preserve temporal dynamics, cross-channel structure, and robustness to nuisance variation.
+Recent examples include the masked neural-code prediction used by LaBraM, the montage-flexible positional encoding in REVE, and the Mamba backbone in EEGMamba. For affective EEG, architecture choice should be guided less by trend-following and more by whether the model can preserve temporal dynamics, cross-channel structure, and robustness to nuisance variation.
 
 ## Pretraining Objectives That Are Especially Relevant to Emotion
 
@@ -151,9 +157,11 @@ Foundation-model claims should be evaluated at the representation level, not onl
 - ablations comparing frozen, fine-tuned, and parameter-efficient adaptation,
 - and comparisons against strong task-specific baselines rather than only weak shallow models.
 
-These principles are operationalized by [EEG-FM-Compass](https://doi.org/10.1093/nsr/nwag466), which pairs a review of 55 representative EEG foundation models with an open-source [EEG-FM-Benchmark](https://github.com/Dingkun0817/EEG-FM-Benchmark). The benchmark evaluates 12 open-source foundation models and specialist baselines across 13 datasets from nine BCI paradigms, using both leave-one-subject-out generalization and within-subject few-shot adaptation. It also contrasts full-parameter fine-tuning with linear probing, an especially important distinction because frozen representations may not expose all of the value available through adaptation.
+A 2026 critical review of ten early EEG foundation models finds that Transformer-based sequence encoders and masked temporal reconstruction are common, while heterogeneous, limited evaluations make their off-the-shelf utility difficult to assess. More recent benchmarks provide a broader, but not yet consistent, evidence base. [EEG-FM-Compass](https://doi.org/10.1093/nsr/nwag466) reviews 55 models and compares 12 open-source foundation models with specialist baselines across 13 datasets and nine BCI paradigms. Its leave-one-subject-out and within-subject few-shot experiments find that linear probing is often insufficient, specialist models remain competitive, and larger models do not reliably generalize better under current data and training regimes; its [benchmark code](https://github.com/Dingkun0817/EEG-FM-Benchmark) is publicly available. The 2026 [OmniEEG-Bench preprint](https://arxiv.org/abs/2606.00815) broadens evaluation to six task families and 54 datasets, and reports that both model size and pretraining-data diversity are associated with better average ranks. Taken together, these benchmarks do not establish a settled scaling law: they differ in scope and protocol, and OmniEEG-Bench reports an association rather than a causal scaling analysis.
 
-For affective EEG, this benchmark perspective implies that evaluations should report the emotion datasets and splits explicitly, retain strong task-specific baselines, and distinguish cross-subject transfer from calibrated within-subject adaptation. It is also important to test whether the pretrained representation improves calibration, uncertainty estimation, and out-of-distribution behavior, not just closed-set accuracy.
+A November 2026 [preprint](https://arxiv.org/abs/2611.37346) tests the contribution of pretraining itself across 23 encoder configurations and 34 datasets. It reports that gains vary by task—larger for sleep staging and clinical EEG, and small or absent for motor imagery and ERPs—and that reconstruction quality alone does not ensure useful downstream representations. As this study is not yet peer reviewed, its results should be treated as provisional, but it reinforces the need for pretraining ablations, task-relevant objectives, and strong non-pretrained baselines.
+
+For affective EEG, these findings imply that evaluations should report the emotion datasets and splits explicitly, retain strong task-specific baselines, and distinguish cross-subject transfer from calibrated within-subject adaptation. They should also test whether pretraining improves calibration, uncertainty estimation, and out-of-distribution behavior, not just closed-set accuracy.
 
 ## Relation to Open-World Affective Learning
 
@@ -175,9 +183,14 @@ For affective computing, the key question is not whether the field can imitate l
 ### References
 
 - Kostas, D., Aroca-Ouellette, S., and Rudzicz, F. (2021). BENDR: Using transformers and a contrastive self-supervised learning task to learn from massive amounts of EEG data. Frontiers in Human Neuroscience, 15, 653659.
-- Cui, W., Wang, Z., Wang, J., and others. (2024). Large brain model for learning generic representations with tremendous EEG data in BCI. arXiv preprint arXiv:2405.18765.
-- Yang, C., Yang, X., and others. (2024). EEGPT: Towards scalable and generalizable EEG foundation models. arXiv preprint arXiv:2408.00806.
+- Cui, W., Jeong, W., Thölke, P., Medani, T., Jerbi, K., Joshi, A. A., and Leahy, R. M. (2024). Neuro-GPT: Towards a foundation model for EEG. IEEE International Symposium on Biomedical Imaging, 1-5. https://doi.org/10.1109/ISBI56570.2024.10635453
+- Jiang, W.-B., Zhao, L.-M., and Lu, B.-L. (2024). Large Brain Model for Learning Generic Representations with Tremendous EEG Data in BCI. arXiv:2405.18765.
 - Banville, H., Chehab, O., Hyvarinen, A., Engemann, D.-A., and Gramfort, A. (2021). Uncovering the structure of clinical EEG signals with self-supervised learning. Journal of Neural Engineering, 18(4), 046020.
 - Chen, Y., Zhao, S., Li, S., and Pan, G. (2026). EMOD: A Unified EEG Emotion Representation Framework Leveraging V-A Guided Contrastive Learning. Proceedings of the AAAI Conference on Artificial Intelligence, 40(21), 17427-17435. https://doi.org/10.1609/aaai.v40i21.38796
-- Liu, D., Chen, Y., Chen, Z., Cui, Z., Wen, Y., An, J., Luo, J., and Wu, D. (2026). EEG-FM-Compass: Progress, Benchmarking, and Future Directions for EEG Foundation Models. National Science Review, nwag466. https://doi.org/10.1093/nsr/nwag466
-- Wang, Y., Jung, T.-P., and others. (2024). Large language model-inspired neural foundation models for brain signals: opportunities and challenges. arXiv preprint arXiv:2403.XXXX.
+- El Ouahidi, Y., Lys, J., Thölke, P., Farrugia, N., Pasdeloup, B., Gripon, V., Jerbi, K., and Lioi, G. (2025). REVE: A Foundation Model for EEG - Adapting to Any Setup with Large-Scale Pretraining on 25,000 Subjects. Advances in Neural Information Processing Systems 38, 25583-25619. https://doi.org/10.52202/085713-0760
+- Wang, J., Zhao, S., Luo, Z., Zhou, Y., Li, S., and Pan, G. (2025). EEGMamba: An EEG foundation model with Mamba. Neural Networks, 192, 107816. https://doi.org/10.1016/j.neunet.2025.107816
+- Kuruppu, G., Wagh, N., Kremen, V., and Varatharajah, Y. (2026). EEG foundation models: A critical review of current progress and future directions. Journal of Neural Engineering, 23(2), 021001. https://doi.org/10.1088/1741-2552/ae4455
+- Liu, D., Chen, Y., Chen, Z., Cui, Z., Wen, Y., An, J., Luo, J., and Wu, D. (2026). EEG-FM-Compass: Progress, benchmarking and future directions for EEG foundation models. National Science Review, nwag466. https://doi.org/10.1093/nsr/nwag466
+- Lu, H., He, L., Chen, H., Chen, X., and Zhang, W. (2026). UniNeuro: A Unified EEG Foundation Model for Heterogeneous EEG Task Learning. Proceedings of the 34th ACM International Conference on Multimedia, 7099-7108. https://doi.org/10.1145/3767308.3836038
+- Lu, Z., Li, Z., Shen, X., et al. (2026). OmniEEG-Bench: A Standardized Evaluation Benchmark for EEG Foundation Models. arXiv:2606.00815.
+- Maye-Lasserre, T., Nguyen, V.-T., and Simidjievski, N. (2026). Promises & Perils of EEG Foundation Models: On the Role of Pretraining. arXiv:2611.37346.
