@@ -17,8 +17,12 @@ Different projects are strongest at different layers of the workflow. The follow
 | [libEER](https://github.com/XJTU-EEG/LibEER) | Python | Benchmarking and algorithm implementations for EEG-based emotion recognition | Reproduce the documented protocol and inspect whether preprocessing and partitioning match the intended claim |
 | [EEGEmoLib](https://eegemolib.github.io/) | Python | Configurable emotion datasets, handcrafted feature extraction, feature selection, recognition models, and visualization | A practical baseline and teaching toolkit; report its version and configuration rather than treating integrated defaults as canonical |
 | [MOABB](https://moabb.neurotechx.com/docs/) | Python, MNE, and scikit-learn | Standardized BCI datasets, paradigms, pipelines, within-session, cross-session, and cross-subject evaluations, and benchmark summaries | It focuses mainly on BCI paradigms such as motor imagery and P300, so it is a protocol and benchmarking reference rather than a direct affective-EEG benchmark |
+| [NeuroAI](https://facebookresearch.github.io/neuroai/stable/index.html) | Python and PyTorch | NeuralSet for event-based data pipelines, NeuralFetch for data access, NeuralTrain for training, and NeuralBench for downstream evaluation | NeuralBench includes an EEG emotion task, but its targets and splits must be checked before comparison with other affective benchmarks |
+| [OpenNeuro](https://openneuro.org/) | BIDS-based data platform | Sharing and accessing neuroimaging datasets for analysis | A data repository, not a standardized emotion benchmark; check each study's labels and reuse conditions |
+| [Brain-Score](https://www.brain-score.org/) | Model-to-brain benchmarking | Tests models against neural and behavioral measurements, including primate vision | Brain alignment on a vision task does not establish affective-EEG recognition performance |
+| [NeuroBench](https://neurobench.ai/) | Neuromorphic benchmarking | Evaluates neuromorphic algorithms using task and workload metrics | Distinct from NeuroAI's NeuralBench; its task and efficiency results are not affective-EEG validation |
 
-MNE-Python, EEGLAB, and FieldTrip are primarily signal-analysis environments. TorchEEG, Braindecode, libEER, and EEGEmoLib move closer to dataset handling and model training. BIDS and MNE-BIDS organize the data and metadata around those analyses, while MOABB provides a useful example of how standardized pipelines and evaluation interfaces can support comparison. A project can combine several of these layers; it should not assume that choosing one framework solves the others.
+MNE-Python, EEGLAB, and FieldTrip are primarily signal-analysis environments. TorchEEG, Braindecode, libEER, and EEGEmoLib move closer to dataset handling and model training. BIDS and MNE-BIDS organize the data and metadata around those analyses, while MOABB provides a useful example of how standardized pipelines and evaluation interfaces can support comparison. NeuroAI spans data preparation, training, and benchmarking; its components can also be used selectively. A project can combine several of these layers; it should not assume that choosing one framework solves the others.
 
 ## Choosing a Tool for the Research Question
 
@@ -28,9 +32,18 @@ The intended use case should determine the starting point:
 - For an end-to-end PyTorch experiment with custom datasets, transforms, and neural models, compare TorchEEG and Braindecode. TorchEEG is especially convenient when its EEG dataset and model abstractions fit the task; Braindecode is useful when MNE-compatible windows and published neural decoding architectures are central.
 - For affective-EEG baselines and comparisons with established emotion-recognition algorithms, inspect libEER and EEGEmoLib. Use them to make baseline construction easier, but audit their data preprocessing, feature normalization, subject handling, and aggregation rules before interpreting a result.
 - For a standardized benchmark, use MOABB where its datasets and paradigms match the question. For emotion recognition, its evaluation design can still be instructive, but it should not be presented as evidence on affective labels that it does not contain.
+- For evaluating neural models across downstream tasks, consider NeuroAI's NeuralBench and its EEG emotion task. Inspect the dataset, target, held-out units, and preprocessing before interpreting its score or comparing it with libEER; use NeuralSet, NeuralFetch, or NeuralTrain when their respective pipeline stages are useful.
 - For collaboration and reuse, place recordings and metadata in a BIDS-compatible structure, keep split manifests under version control, and connect preprocessing scripts to the dataset identifiers and software versions that produced them.
 
 A practical Python workflow might use BIDS and MNE-BIDS for organization, MNE-Python for inspection and preprocessing, scikit-learn for grouped baselines, and TorchEEG or Braindecode for neural models. libEER or EEGEmoLib can provide affective-EEG baselines. This combination is often more transparent than adopting a single large framework for every stage, because each component can be replaced and tested independently.
+
+## Using NeuroAI for Downstream Evaluation
+
+NeuroAI separates data access, event-based segmentation, training, and benchmarking into complementary packages. NeuralBench evaluates pretrained or randomly initialized models on downstream tasks; it is not itself a pretraining dataset. Its documented audiovisual EEG example can be used as a small workflow check before attempting a larger suite. A debug run uses reduced data and training and should not be reported as a full benchmark result.
+
+For affective EEG, check the exact emotion task configuration and label source: stimulus-event categories, trial-level self-reports, and continuous affect ratings answer different questions. Preserve the subject or other independent split when creating windows, fit data-dependent transformations within the training partition, and select models without using the final test set. Report the NeuralBench suite and version, task, dataset release, checkpoint, split, and configuration changes, and check whether pretraining data overlap with held-out recordings or participants. Some datasets require manual access, and full suites may require substantial storage and compute. Dataset access terms remain separate from software licenses.
+
+See [Benchmark Platforms and Ecosystems](../05-datasets-and-benchmarks/05-benchmark-platforms-and-ecosystems.md) for a concrete NeuralBench emotion configuration and comparisons with other benchmark platforms.
 
 ## Tool-Assisted Reproducibility
 
@@ -64,7 +77,7 @@ The best tool is therefore the one that makes the intended protocol easy to expr
 
 ## Summary
 
-MNE-Python, EEGLAB, and FieldTrip support signal analysis; BIDS and MNE-BIDS support data organization; TorchEEG, Braindecode, libEER, and EEGEmoLib support EEG modeling and affective-EEG experimentation; and MOABB demonstrates standardized benchmarking. These tools can accelerate research and improve reuse, but only an explicit split manifest, leakage-safe preprocessing, versioned configurations, and unit-appropriate metrics make the resulting evidence interpretable.
+MNE-Python, EEGLAB, and FieldTrip support signal analysis; BIDS and MNE-BIDS support data organization; TorchEEG, Braindecode, libEER, and EEGEmoLib support EEG modeling and affective-EEG experimentation; and MOABB and NeuroAI offer benchmarking workflows. These tools can accelerate research and improve reuse, but only an explicit split manifest, leakage-safe preprocessing, versioned configurations, and unit-appropriate metrics make the resulting evidence interpretable.
 
 ## References
 
@@ -78,3 +91,6 @@ MNE-Python, EEGLAB, and FieldTrip support signal analysis; BIDS and MNE-BIDS sup
 - TorchEEG contributors. (n.d.). *TorchEEG documentation*. https://torcheeg.readthedocs.io/en/latest/
 - Li, X., Xie, Y., Wang, Z., et al. (n.d.). *LibEER: Library for EEG-based emotion recognition* [Source code]. GitHub. https://github.com/XJTU-EEG/LibEER
 - EEGEmoLib contributors. (n.d.). *EEGEmoLib documentation*. https://eegemolib.github.io/
+- NeuroAI contributors. (n.d.). *NeuroAI documentation*. https://facebookresearch.github.io/neuroai/stable/index.html
+- Banville, H., et al. (2026). *NeuralBench: A Unifying Framework to Benchmark NeuroAI Models*. https://arxiv.org/abs/2605.08495
+- NeuroBench contributors. (n.d.). *NeuroBench benchmark framework*. https://github.com/NeuroBench/neurobench
