@@ -68,6 +68,14 @@ This setting is naturally related to weakly supervised learning. The learner obs
 
 This framing is often more faithful than copying the trial label onto every window and treating the result as ordinary supervised classification.
 
+### A Vision Analogy: Global and Local Semantics
+
+Image learning offers a useful analogy: an image-level caption may describe the scene as a whole, while a crop or patch contains only a person, object, or background detail that the caption does not name. The local view is not necessarily mislabeled; it simply does not carry the full global description. Self-supervised vision methods provide ideas for learning across these scales. DINO uses self-distillation across global and local image crops, while iBOT combines a global class-token objective with self-distillation targets for masked patch tokens.
+
+An EEG analogue could treat the whole trial as a global view and its windows or channel-time patches as local views. A DINO-inspired objective could make an aggregated representation of local windows agree with a global trial representation, while allowing each window embedding to retain its own state. An iBOT-inspired objective could predict targets for masked EEG patches while a separate trial-level head learns the global label. In both cases, the important constraint is where agreement is applied: the global label or representation should supervise the pooled trial, not be copied as an exact target to every local window.
+
+Unlike many image crops, EEG windows are ordered in time and can reflect real state transitions. Enforcing the same prediction across distant windows could therefore erase meaningful affect dynamics. Local-global consistency should be applied to label-preserving augmentations or aggregated representations, and should remain soft or uncertainty-aware when local states are unknown. These vision methods are sources of design ideas, not evidence that a particular EEG objective will work; the resulting models still need evaluation against trial-level labels and, where possible, independently collected local annotations.
+
 ## What Makes a Local Prediction Compatible with a Global Label?
 
 A key modeling question is what kind of aggregation rule connects local states to the global trial label. Several possibilities exist:
@@ -212,8 +220,10 @@ The broader lesson is that affective EEG supervision is often hierarchical in ti
 
 ### References
 
+- Caron, M., Touvron, H., Misra, I., Jégou, H., Mairal, J., Bojanowski, P., and Joulin, A. (2021). Emerging Properties in Self-Supervised Vision Transformers. arXiv:2104.14294.
 - Ilse, M., Tomczak, J. M., and Welling, M. (2018). Attention-based deep multiple instance learning. Proceedings of the International Conference on Machine Learning, 2127-2136.
 - Carbonneau, M.-A., Cheplygina, V., Granger, E., and Gagne, G. (2018). Multiple instance learning: A survey of problem characteristics and applications. Pattern Recognition, 77, 329-353.
+- Zhou, J., Wei, C., Wang, H., Shen, W., Xie, C., Yuille, A., and Kong, T. (2022). iBOT: Image BERT Pre-Training with Online Tokenizer. arXiv:2111.07832.
 - Wang, Z., Yan, W., and Oates, T. (2017). Time series classification from scratch with deep neural networks: A strong baseline. International Joint Conference on Neural Networks, 1578-1585.
 - Li, J., Qiu, S., Du, C., Wang, Y., and He, H. (2020). Domain adaptation for EEG emotion recognition based on latent representation similarity. IEEE Transactions on Cognitive and Developmental Systems, 12(2), 344-353.
 - Koelstra, S., Muhl, C., Soleymani, M., Lee, J.-S., Yazdani, A., Ebrahimi, T., Pun, T., Nijholt, A., and Patras, I. (2012). DEAP: A database for emotion analysis using physiological signals. IEEE Transactions on Affective Computing, 3(1), 18-31.
