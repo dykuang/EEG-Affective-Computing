@@ -27,17 +27,27 @@ Datasets that appear similar at a glance may therefore support very different ta
 
 The datasets below are widely used reference points in EEG-based affective computing. They are not interchangeable: their recording devices, elicitation paradigms, label formats, and release versions differ. Dataset statistics should therefore be verified against the documentation for the exact release being used.
 
+Fine-grained emotion supervision remains uncommon across public affective datasets. FIRMED and REFED are two notable examples, but they represent different forms of granularity: FIRMED is peak-centered with fine-grained annotations, whereas REFED provides continuous real-time valence-arousal labels. These annotation schemes are complementary, not directly interchangeable.
+
 | Dataset | Participants and recording | Elicitation | Labels | Useful benchmark claims |
 | --- | --- | --- | --- | --- |
 | DEAP | 32 participants; 32-channel EEG plus peripheral physiology | 40 music-video excerpts | Trial-level valence, arousal, dominance, and liking self-ratings | Offline valence-arousal classification or regression; multimodal fusion |
 | SEED | 15 participants across three sessions; 62-channel EEG | Film clips | Positive, neutral, and negative trial labels | Cross-session and subject-dependent or subject-independent discrete emotion recognition |
 | SEED-IV | 15 participants across three sessions; 62-channel EEG | Film clips | Four discrete emotion categories | Fine-grained discrete emotion recognition and session robustness |
 | SEED-V | 16 participants across three sessions; 62-channel EEG | Film clips | Five discrete emotion categories | Expanded discrete emotion benchmarks and cross-session generalization |
+| SEED-VII | EEG dataset in the SEED series; consult the release documentation for cohort and acquisition details | Emotion-eliciting stimuli; consult the release protocol | Seven discrete emotion categories; local segment annotations are emotion-confidence scores, not categorical emotion labels | Extends discrete-emotion benchmarks; verify the exact release and protocol before comparing results |
 | DREAMER | 23 participants; 14-channel wearable EEG and ECG | 18 film clips | Trial-level valence, arousal, and dominance self-ratings | Low-density wearable EEG and EEG-ECG fusion |
 | AMIGOS | 40 participants; 14-channel wearable EEG with ECG and GSR | Short and long videos, including group viewing | Valence, arousal, dominance, liking, personality, and mood measures | Multimodal, social, and individual-versus-group affect studies |
 | MAHNOB-HCI | 30 participants; 32-channel EEG with multiple physiological and video modalities | Video clips | Self-report affect ratings and related behavioral measures | Multimodal affect recognition and comparison with visual or peripheral signals |
+| [FIRMED](https://doi.org/10.1145/3767308.3838644) | Multimodal dataset; consult the paper for cohort and sensor details | Peak-centered emotion data | Fine-grained emotion annotations; consult the paper for the label schema | Emotion recognition around salient emotional peaks; the paper claims public release, but its open download status remains unclear |
+| [MGEED](https://github.com/YMPort/MGEED) | 17 subjects; facial image sequences, depth maps, EEG, OMG, and ECG/GSR | Consult the dataset documentation for the experiment protocol | Frame-level 1-9 valence and arousal ratings, plus seven categorical emotion labels | Time-aligned multimodal and expression-aware emotion recognition; access requires an approved signed EULA |
+| [REFED](https://refed-dataset.github.io/) | 32 participants; 64-channel EEG with synchronized fNIRS | Emotion-induction experiments with stimulus categories | Continuous real-time valence-arousal annotations and post-trial ratings | Dynamic affect tracking and EEG-fNIRS fusion |
 
 Most of these datasets provide labels at the trial level rather than continuously. Segmenting their recordings into short windows can be useful for model training, but it does not make the labels temporally local. This limitation should be stated whenever window-level performance is interpreted as continuous affect tracking.
+
+For SEED-VII specifically, local segment-level emotion-confidence scores should not be interpreted as observed ground-truth emotion labels for each segment. They may support confidence-aware or weakly supervised analyses, but do not by themselves establish fine-grained emotion-label accuracy.
+
+The newer resources above differ in annotation granularity and access conditions. In particular, MGEED's repository describes access by approved EULA, and FIRMED's paper claims public release but its open download status remains unclear. Check the linked publication or dataset documentation before assuming unrestricted access or directly comparable labels.
 
 ## Elicitation Paradigms and Their Consequences
 
@@ -117,6 +127,17 @@ When selecting a benchmark, the first question should not be which dataset is mo
 
 The practical lesson is straightforward: dataset choice is already part of problem formulation. It should be justified in terms of the task, the desired generalization claim, and the evaluation protocol.
 
+## EEG Dataset Indexes and Aggregated Resources
+
+Beyond affective computing, community repositories can help discover EEG datasets across motor imagery, BCI, sleep, clinical EEG, and other neuroscience tasks. Examples include:
+
+- [meagmohit/EEG-Datasets](https://github.com/meagmohit/EEG-Datasets) maintains a broad, explicitly non-exhaustive list of public EEG datasets organized by task area.
+- [sarshardorosti/EEG_DataSet](https://github.com/sarshardorosti/EEG_DataSet) curates dataset descriptions and links across BCI, emotion recognition, clinical EEG, and other research topics.
+- [franziskavonalbedyll/eeg-datasets](https://github.com/franziskavonalbedyll/eeg-datasets) focuses on download instructions, including datasets whose access involves portals, license agreements, or approval.
+- [eegdash/eegdash-corpus](https://github.com/eegdash/eegdash-corpus) provides code and records for a consolidated corpus of datasets from OpenNeuro and NEMAR, converted to Zarr for EEG foundation-model research. The corpus data is hosted separately and gated, so it is not an unrestricted download.
+
+These are discovery and access aids, not substitutes for the dataset owners' documentation. Catalogs may be incomplete or become outdated, and a listing does not guarantee that data are openly downloadable or reusable under a particular license. Verify the source, version, access conditions, and permitted use for each dataset before relying on it.
+
 ## References
 
 - Calvo, R. A., and D'Mello, S. (2010). Affect detection: An interdisciplinary review of models, methods, and their applications. IEEE Transactions on Affective Computing, 1(1), 18-37.
@@ -127,3 +148,6 @@ The practical lesson is straightforward: dataset choice is already part of probl
 - Zheng, W.-L., and Lu, B.-L. (2015). Investigating critical frequency bands and channels for EEG-based emotion recognition with deep neural networks. IEEE Transactions on Autonomous Mental Development, 7(3), 162-175.
 - Zheng, W.-L., Liu, W., Lu, Y., Lu, B.-L., and Cichocki, A. (2019). EmotionMeter: A multimodal framework for recognizing human emotions. IEEE Transactions on Cybernetics, 49(3), 1110-1122.
 - Shu, L., Xie, J., Yang, M., Li, Z., Li, Z., Liao, D., Xu, X., and Yang, X. (2018). A review of emotion recognition using physiological signals. Sensors, 18(7), 2074.
+- Tang, H., Xie, S., Xie, X., Liao, C., Li, B., Tian, Z., et al. (2026). FIRMED: A Peak-Centered Multimodal Dataset with Fine-Grained Annotation for Emotion Recognition. Proceedings of the 34th ACM International Conference on Multimedia, 16965-16971. https://doi.org/10.1145/3767308.3838644
+- YMPort. MGEED: Multimodal Genuine Emotion and Expression Detection database. https://github.com/YMPort/MGEED
+- Ning, X., Wang, J., Feng, Z., Xin, T., Zhang, S., Zhang, S., et al. (2025). REFED: A Subject Real-time Dynamic Labeled EEG-fNIRS Synchronized Recorded Emotion Dataset. NeurIPS 2025 Datasets and Benchmarks Track. https://papers.neurips.cc/paper_files/paper/2025/file/2bf0ed7c35d9d84128e7f7c72ab76402-Paper-Datasets_and_Benchmarks_Track.pdf
