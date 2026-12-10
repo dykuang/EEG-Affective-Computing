@@ -154,6 +154,8 @@ Because direct local supervision is missing, representation learning becomes eve
 
 This reduces over-reliance on copied trial labels as the sole learning signal.
 
+The ICLR 2026 paper [*Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds*](https://openreview.net/forum?id=evbVz4WWXN) suggests a further research direction: compare manifold-aware similarity metrics with Euclidean cosine similarity in contrastive EEG objectives. Such metrics could also be tested when aligning segment embeddings with pooled trial representations or aligning features across subjects and sessions. Positive pairs should reflect the intended invariance (for example, two label-preserving views of one segment); do not automatically pull every segment from a trial together, since genuine affective transitions may make distant windows dissimilar. This is a methodological possibility, not evidence that the paper validates these objectives for EEG; evaluate against Euclidean baselines and preserve the distinction between local dynamics and global trial supervision.
+
 ### 6. Designing Aggregation Functions
 
 Even when the modeling strategy explicitly aggregates segment-level representations into a trial-level prediction, the choice of aggregation function can substantially change results. The REFED dataset provides direct evidence for this challenge: it confirms that the segment-majority label—the label that would result from a simple majority vote over individual window predictions—often does not match the observed trial-level label. This mismatch is not an annotation error but a signal that naive aggregation can misrepresent the relationship between local and global affect.
@@ -226,4 +228,5 @@ The broader lesson is that affective EEG supervision is often hierarchical in ti
 - Zhou, J., Wei, C., Wang, H., Shen, W., Xie, C., Yuille, A., and Kong, T. (2022). iBOT: Image BERT Pre-Training with Online Tokenizer. arXiv:2111.07832.
 - Wang, Z., Yan, W., and Oates, T. (2017). Time series classification from scratch with deep neural networks: A strong baseline. International Joint Conference on Neural Networks, 1578-1585.
 - Li, J., Qiu, S., Du, C., Wang, Y., and He, H. (2020). Domain adaptation for EEG emotion recognition based on latent representation similarity. IEEE Transactions on Cognitive and Developmental Systems, 12(2), 344-353.
+- *Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds*. (2026). International Conference on Learning Representations (ICLR). https://openreview.net/forum?id=evbVz4WWXN
 - Koelstra, S., Muhl, C., Soleymani, M., Lee, J.-S., Yazdani, A., Ebrahimi, T., Pun, T., Nijholt, A., and Patras, I. (2012). DEAP: A database for emotion analysis using physiological signals. IEEE Transactions on Affective Computing, 3(1), 18-31.
