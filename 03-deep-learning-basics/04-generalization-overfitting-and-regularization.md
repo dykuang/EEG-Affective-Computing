@@ -40,7 +40,7 @@ Preprocessing must respect the same boundary. Normalization statistics, feature 
 
 ![A trial-random split tests new trials from known participants, whereas a subject-held-out split tests transfer to a previously unseen participant.](figures/subject-held-out-validation.png)
 
-**Figure 3.4: Trial-random vs. subject-held-out validation.** A trial-random split tests new trials from known participants, whereas a subject-held-out split tests transfer to a previously unseen participant.
+**Figure 3.5: Trial-random vs. subject-held-out validation.** A trial-random split tests new trials from known participants, whereas a subject-held-out split tests transfer to a previously unseen participant.
 
 ## Inductive Bias and Label Quality
 

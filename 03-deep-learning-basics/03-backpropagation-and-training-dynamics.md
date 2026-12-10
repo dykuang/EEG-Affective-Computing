@@ -26,7 +26,7 @@ By caching forward values and reusing downstream derivatives, backpropagation av
 
 ![A neural network carries activations from EEG input to loss in the forward pass, then propagates gradient signals from loss to earlier layers in the backward pass.](figures/forward-backward.png)
 
-**Figure 3.3: Forward and backward pass.** A neural network carries activations from EEG input to loss in the forward pass, then propagates gradient signals from loss to earlier layers in the backward pass.
+**Figure 3.4: Forward and backward pass.** A neural network carries activations from EEG input to loss in the forward pass, then propagates gradient signals from loss to earlier layers in the backward pass.
 
 ## When Gradients Do Not Travel Well
 
