@@ -20,6 +20,8 @@ Unlike a standard network tied to one discretization, the goal is to approximate
 
 In practice, discretization invariance is approximate, not automatic. A model still needs explicit handling of sampling rates, channel coordinates, reference schemes, and missing sensors. Claims of resolution or montage transfer should be tested directly rather than assumed from the operator formulation.
 
+For a broader survey of the paradigm, Viswanath et al. (2023) compare data-driven operator learning with conventional numerical solvers, examine what the discretization- and resolution-invariance claims do and do not deliver, and list the open problems of the approach. Their framing is drawn from physics and engineering rather than EEG, so it is most useful for deciding what an operator buys over a finite-dimensional model and which claims still need evidence.
+
 ## Core Neural Operator Families
 
 | Family | Main idea | EEG-relevant strength | Main limitation |
@@ -133,3 +135,4 @@ Visual plausibility is not sufficient. Generated or reconstructed EEG should pre
 - Kovachki, N., et al. (2023). Neural operator: Learning maps between function spaces with applications to PDEs. Journal of Machine Learning Research, 24, 1-97.
 - Li, Z., Huang, D. Z., Liu, B., and Anandkumar, A. (2020). Fourier neural operator with learned deformations for PDEs on general geometries. arXiv:2010.08895.
 - Li, Z., Kovachki, N., Azizzadenesheli, K., et al. (2020). Neural operator: Graph kernel network for partial differential equations. arXiv:2003.03485.
+- Viswanath, H., Rahman, M. A., Vyas, A., Shor, A., Medeiros, B., Hernandez, S., Prameela, S. E., and Bera, A. (2023). Neural operator: Is data all you need to model the world? An insight into the paradigm of data-driven scientific ML. arXiv:2301.13331.
