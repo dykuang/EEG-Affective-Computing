@@ -85,7 +85,9 @@ The number of subjects matters, but so does the structure of their recordings. A
 
 For benchmarking, the key question is not only dataset size, but whether the dataset spans the variability that the intended application will face.
 
-Figure 1 summarizes subject and session coverage alongside the other dataset design dimensions.
+![Scatter matrix comparing common affective EEG datasets by number of subjects and sessions per subject. Marker area is proportional to total protocol trials; color indicates single- vs. multi-session design.](figures/dataset_subject_session_matrix.png)
+
+*Figure 2. Common datasets plotted by subject count and sessions per subject. Coral denotes single-session designs; teal denotes repeated-session designs that also support cross-session evaluation. Bubble area represents total protocol trials; see the figure notes for dataset-specific coverage details.*
 
 ## Benchmarking Criteria
 
