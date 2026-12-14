@@ -6,7 +6,7 @@ This section summarizes the main dimensions along which affective EEG datasets d
 
 ![Benchmark landscape showing major dataset dimensions: elicitation paradigm, label type, temporal annotation, subject coverage, session coverage, and recording context.](figures/benchmark-landscape.png)
 
-*Figure 1. Major dimensions along which affective EEG datasets differ. Each dimension constrains the tasks and generalization claims a benchmark can support.*
+*Figure 1. Benchmark landscape of representative affective EEG datasets, comparing elicitation paradigms, label types, temporal annotation, subject coverage, session coverage, and recording contexts. Subject counts and repeated-session indicators summarize the coverage relevant to cross-subject and cross-session evaluation. Details may vary across dataset releases and benchmark protocols.*
 
 ## Core Dimensions of Dataset Design
 
@@ -85,9 +85,7 @@ The number of subjects matters, but so does the structure of their recordings. A
 
 For benchmarking, the key question is not only dataset size, but whether the dataset spans the variability that the intended application will face.
 
-![Scatter matrix comparing common affective EEG datasets by number of subjects and sessions per subject. Marker area is proportional to total trials; color indicates single- vs. multi-session design.](figures/dataset_subject_session_matrix.png)
-
-*Figure 2. Common datasets plotted by subject count and session count. Single-session datasets (coral) primarily support cross-subject claims, whereas multi-session datasets (teal) also allow cross-session robustness to be studied.*
+Figure 1 summarizes subject and session coverage alongside the other dataset design dimensions.
 
 ## Benchmarking Criteria
 
