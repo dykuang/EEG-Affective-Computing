@@ -6,7 +6,7 @@ This section summarizes the main dimensions along which affective EEG datasets d
 
 ![Benchmark landscape showing major dataset dimensions: elicitation paradigm, label type, temporal annotation, subject coverage, session coverage, and recording context.](figures/benchmark-landscape.png)
 
-*Figure 1. Major dimensions along which affective EEG datasets differ. Each dimension constrains the tasks and generalization claims a benchmark can support.*
+*Figure 1. Benchmark landscape of representative affective EEG datasets, comparing elicitation paradigms, label types, temporal annotation, subject coverage, session coverage, and recording contexts. Subject counts and repeated-session indicators summarize the coverage relevant to cross-subject and cross-session evaluation. Details may vary across dataset releases and benchmark protocols.*
 
 ## Core Dimensions of Dataset Design
 
@@ -42,12 +42,15 @@ Fine-grained emotion supervision remains uncommon across public affective datase
 | [FIRMED](https://doi.org/10.1145/3767308.3838644) | Multimodal dataset; consult the paper for cohort and sensor details | Peak-centered emotion data | Fine-grained emotion annotations; consult the paper for the label schema | Emotion recognition around salient emotional peaks; the paper claims public release, but its open download status remains unclear |
 | [MGEED](https://github.com/YMPort/MGEED) | 17 subjects; facial image sequences, depth maps, EEG, OMG, and ECG/GSR | Consult the dataset documentation for the experiment protocol | Frame-level 1-9 valence and arousal ratings, plus seven categorical emotion labels | Time-aligned multimodal and expression-aware emotion recognition; access requires an approved signed EULA |
 | [REFED](https://refed-dataset.github.io/) | 32 participants; 64-channel EEG with synchronized fNIRS | Emotion-induction experiments with stimulus categories | Continuous real-time valence-arousal annotations and post-trial ratings | Dynamic affect tracking and EEG-fNIRS fusion |
+| [EmoEEG-MC](https://doi.org/10.1038/s41597-025-05349-2) | 60 participants; 64-channel EEG, with PPG and GSR available for a subset | Video viewing and guided emotional imagery; 21 trials per context in the complete protocol | Seven emotion categories: joy, inspiration, tenderness, fear, disgust, sadness, and neutral; post-trial emotion-intensity, valence, arousal, familiarity, and liking self-ratings | Within-context and cross-context emotion decoding; separate within-subject from cross-subject evaluation |
 
 Most of these datasets provide labels at the trial level rather than continuously. Segmenting their recordings into short windows can be useful for model training, but it does not make the labels temporally local. This limitation should be stated whenever window-level performance is interpreted as continuous affect tracking.
 
 For SEED-VII specifically, local segment-level emotion-confidence scores should not be interpreted as observed ground-truth emotion labels for each segment. They may support confidence-aware or weakly supervised analyses, but do not by themselves establish fine-grained emotion-label accuracy.
 
 The newer resources above differ in annotation granularity and access conditions. In particular, MGEED's repository describes access by approved EULA, and FIRMED's paper claims public release but its open download status remains unclear. Check the linked publication or dataset documentation before assuming unrestricted access or directly comparable labels.
+
+EmoEEG-MC, published on 4 July 2025, supports testing transfer between video-induced and imagery-induced emotions. Cross-context evaluation should report both transfer directions and specify whether subjects are shared between training and testing. Its post-trial self-ratings do not provide continuous emotion annotations. The dataset is publicly available in EEG-BIDS format through [OpenNeuro](https://openneuro.org/datasets/ds005540/versions/1.0.7) and [ScienceDB](https://doi.org/10.57760/sciencedb.14025), with preprocessing and analysis code on [GitHub](https://github.com/ncclab-sustech/EmoEEG-MC).
 
 ## Elicitation Paradigms and Their Consequences
 
@@ -82,9 +85,9 @@ The number of subjects matters, but so does the structure of their recordings. A
 
 For benchmarking, the key question is not only dataset size, but whether the dataset spans the variability that the intended application will face.
 
-![Scatter matrix comparing common affective EEG datasets by number of subjects and sessions per subject. Marker area is proportional to total trials; color indicates single- vs. multi-session design.](figures/dataset_subject_session_matrix.png)
+![Scatter matrix comparing common affective EEG datasets by number of subjects and sessions per subject. Marker area is proportional to total protocol trials; color indicates single- vs. multi-session design.](figures/dataset_subject_session_matrix.png)
 
-*Figure 2. Common datasets plotted by subject count and session count. Single-session datasets (coral) primarily support cross-subject claims, whereas multi-session datasets (teal) also allow cross-session robustness to be studied.*
+*Figure 2. Common datasets plotted by subject count and sessions per subject. Coral denotes single-session designs; teal denotes repeated-session designs that also support cross-session evaluation. Bubble area represents total protocol trials; see the figure notes for dataset-specific coverage details.*
 
 ## Benchmarking Criteria
 
@@ -151,3 +154,4 @@ These are discovery and access aids, not substitutes for the dataset owners' doc
 - Tang, H., Xie, S., Xie, X., Liao, C., Li, B., Tian, Z., et al. (2026). FIRMED: A Peak-Centered Multimodal Dataset with Fine-Grained Annotation for Emotion Recognition. Proceedings of the 34th ACM International Conference on Multimedia, 16965-16971. https://doi.org/10.1145/3767308.3838644
 - YMPort. MGEED: Multimodal Genuine Emotion and Expression Detection database. https://github.com/YMPort/MGEED
 - Ning, X., Wang, J., Feng, Z., Xin, T., Zhang, S., Zhang, S., et al. (2025). REFED: A Subject Real-time Dynamic Labeled EEG-fNIRS Synchronized Recorded Emotion Dataset. NeurIPS 2025 Datasets and Benchmarks Track. https://papers.neurips.cc/paper_files/paper/2025/file/2bf0ed7c35d9d84128e7f7c72ab76402-Paper-Datasets_and_Benchmarks_Track.pdf
+- Xu, X., Shen, X., Chen, X., Zhang, Q., Wang, S., Li, Y., Li, Z., Zhang, D., Zhang, M., and Liu, Q. (2025). A Multi-Context Emotional EEG Dataset for Cross-Context Emotion Decoding. Scientific Data, 12, 1142. https://doi.org/10.1038/s41597-025-05349-2
