@@ -20,6 +20,8 @@ LLMs learn general structure through large-scale pretraining; the closest EEG co
 
 EEG ``tokens'' can be time-channel patches, time-frequency patches, learned latent segments, or event-aligned windows. A token should carry its sampling rate, channel identity or coordinates, reference scheme, mask, and quality indicators. There is no universal EEG vocabulary: changing a montage or reference can change the measurement itself, not just its spelling.
 
+[NeuroRVQ](https://neurorvq.github.io/) is a concrete example of learned discrete EEG tokenization. Its tokenizer uses multi-scale temporal convolutions to form frequency-specific representations, hierarchical residual vector-quantization codebooks to encode them as tokens, and a phase-aware reconstruction loss; a masked-token model is then pretrained over those codes. This resembles the LLM pipeline of tokenizer plus masked-token pretraining, but the codes represent signal structure rather than semantic units of language. High-fidelity reconstruction is a useful tokenizer objective, not proof of transferable or affect-relevant representations: evaluate frozen and adapted features on held-out subjects and datasets, and compare with continuous-signal and simpler token baselines. See [Section 3 on EEG foundation models](03-eeg-foundation-models.md#recent-models-and-evidence) for further discussion of NeuroRVQ.
+
 ### 2. Parameter-Efficient Adaptation
 
 Adapters, low-rank updates (LoRA-style modules), prompt-like metadata conditioning, and small subject-specific heads can adapt a shared EEG encoder without fully retraining it. This is promising for limited per-user calibration, new devices, and multi-task deployment.
@@ -111,5 +113,6 @@ The near-term opportunity is not a general-purpose thought-to-text model. It is 
 - Radford, A., Kim, J. W., Hallacy, C., et al. (2021). Learning transferable visual models from natural language supervision. International Conference on Machine Learning.
 - Lewis, P., Perez, E., Piktus, A., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems, 33.
 - Hu, E. J., Shen, Y., Wallis, P., et al. (2022). LoRA: Low-rank adaptation of large language models. International Conference on Learning Representations.
+- Barmpas, K., Lee, N., Chalatsis, D., Raftery, W., Panagakis, Y., Adamos, D. A., Laskaris, N., Koliousis, A., Farina, D., and Zafeiriou, S. (2026). NeuroRVQ: Multi-Scale Biosignal Tokenization for Generative Foundation Models. NeurIPS 2026. https://arxiv.org/abs/2510.13068
 - Yuste, R., Goering, S., Arcas, B. A. y., et al. (2017). Four ethical priorities for neurotechnologies and AI. Nature, 551, 159-163.
 - Zhu, Z., Zhang, H., Ren, Y., et al. (2026). EEG-Jev: A unified single-pass decision model for EEG. arXiv:2611.31875. https://arxiv.org/abs/2611.31875
