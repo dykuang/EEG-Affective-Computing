@@ -71,7 +71,7 @@ Window weights based on teacher agreement, augmentation consistency, signal qual
 
 ## 1. Input and Foundation Encoder
 
-Split every trial into nonoverlapping or lightly overlapping windows after assigning subjects, sessions, and trials to folds. Let \(x_{sjt}\) denote window \(t\) from trial \(j\) and subject \(s\).
+Split every trial into nonoverlapping or lightly overlapping windows after assigning subjects, sessions, and trials to folds. Let $$x_{sjt}$$ denote window $$t$$ from trial $$j$$ and subject $$s$$.
 
 Use an open-source pretrained encoder:
 
@@ -81,9 +81,9 @@ Use an open-source pretrained encoder:
 
 The encoded representation is
 
-\[
+$$
 h_{sjt}=E_{\theta}(x_{sjt}).
-\]
+$$
 
 Compare three adaptation modes:
 
@@ -97,20 +97,20 @@ The main paper should use the best validation-selected mode, while the other two
 
 Decompose the affect representation into shared and subject-specific terms:
 
-\[
+$$
 z_{sjt}=g_{\mathrm{pop}}(h_{sjt})+g_{\mathrm{ind}}(h_{sjt};a_s),
-\]
+$$
 
-where \(a_s\) is a low-dimensional subject adapter or subject embedding.
+where $$a_s$$ is a low-dimensional subject adapter or subject embedding.
 
 Recommended implementation:
 
-- \(g_{\mathrm{pop}}\): shared two-layer projection;
-- \(g_{\mathrm{ind}}\): low-rank residual adapter conditioned on \(a_s\);
+- $$g_{\mathrm{pop}}$$: shared two-layer projection;
+- $$g_{\mathrm{ind}}$$: low-rank residual adapter conditioned on $$a_s$$;
 - zero-mean residual constraint across training subjects;
-- \(L_2\) shrinkage that keeps the subject residual small unless supported by data.
+- $$L_2$$ shrinkage that keeps the subject residual small unless supported by data.
 
-For an unseen subject, initialize \(a_s=0\), which recovers the population model. For few-shot personalization, update only \(a_s\), normalization statistics, and optionally the last classifier layer.
+For an unseen subject, initialize $$a_s=0$$, which recovers the population model. For few-shot personalization, update only $$a_s$$, normalization statistics, and optionally the last classifier layer.
 
 This design gives the model an explicit answer to two different questions:
 
@@ -121,7 +121,7 @@ This design gives the model an explicit answer to two different questions:
 
 ### Discrete labels
 
-Construct an emotion graph \(G=(V,E,W)\), where nodes are emotion categories and edge weights encode declared proximity.
+Construct an emotion graph $$G=(V,E,W)$$, where nodes are emotion categories and edge weights encode declared proximity.
 
 For SEED-V, the nodes are happy, sad, fear, disgust, and neutral. Build the graph using a predeclared combination of:
 
@@ -131,14 +131,14 @@ For SEED-V, the nodes are happy, sad, fear, disgust, and neutral. Build the grap
 
 Do not use the test fold to define edges or tune graph weights.
 
-Convert a hard class label \(y\) into a graph-aware soft target:
+Convert a hard class label $$y$$ into a graph-aware soft target:
 
-\[
+$$
 \tilde{y}_c =
 (1-\epsilon)\mathbf{1}[c=y]
 +\epsilon\frac{\exp(-d_G(y,c)^2/\tau_G)}
 {\sum_{k\ne y}\exp(-d_G(y,k)^2/\tau_G)}.
-\]
+$$
 
 This differs from uniform label smoothing because nearby emotions receive more probability than distant emotions.
 
@@ -146,12 +146,12 @@ This differs from uniform label smoothing because nearby emotions receive more p
 
 For REFED, use normalized valence-arousal coordinates and a learned or fixed anisotropic metric:
 
-\[
+$$
 d_M(u,v)^2=(u-v)^\top M(u-v),
 \qquad M\succeq 0.
-\]
+$$
 
-Begin with Euclidean distance as the preregistered baseline. Test diagonal or low-rank \(M\) only as an ablation to avoid overclaiming a complex manifold without evidence.
+Begin with Euclidean distance as the preregistered baseline. Test diagonal or low-rank $$M$$ only as an ablation to avoid overclaiming a complex manifold without evidence.
 
 ### Cross-dataset alignment
 
@@ -165,19 +165,19 @@ The model need not force identical label sets across datasets. The shared coordi
 
 ## 4. Trial-Level Multi-Instance Consistency
 
-Treat a trial as a bag \(B_{sj}=\{x_{sj1},\dots,x_{sjT}\}\). Produce local predictions \(p_{sjt}\) and an attention- or recency-aware trial prediction:
+Treat a trial as a bag $$B_{sj}=\{x_{sj1},\ldots,x_{sjT}\}$$. Produce local predictions $$p_{sjt}$$ and an attention- or recency-aware trial prediction:
 
-\[
+$$
 p^{\mathrm{bag}}_{sj}
 =
 A_{\phi}(p_{sj1},\ldots,p_{sjT},h_{sj1},\ldots,h_{sjT}).
-\]
+$$
 
 Train the bag prediction against the observed trial label, but do not require every local prediction to equal that label.
 
 For SEED-V:
 
-- the global five-class label supervises \(p^{\mathrm{bag}}_{sj}\);
+- the global five-class label supervises $$p^{\mathrm{bag}}_{sj}$$;
 - local predictions remain latent;
 - attention pooling, mean pooling, and peak-end pooling are compared.
 
@@ -189,17 +189,17 @@ For REFED:
 
 The global-local consistency loss is
 
-\[
+$$
 \mathcal{L}_{\mathrm{bag}}
 =
 \mathrm{CE}\!\left(\tilde y_{sj},p^{\mathrm{bag}}_{sj}\right)
-\]
+$$
 
 for discrete labels, or MAE/Huber loss for continuous labels.
 
 ## 5. Reliability-Aware Soft Target Refinement
 
-Use an exponential-moving-average teacher \(E_{\bar\theta}\) to obtain \(p^{T}_{sjt}\). Estimate a reliability score \(r_{sjt}\in[0,1]\) from:
+Use an exponential-moving-average teacher $$E_{\bar\theta}$$ to obtain $$p^{T}_{sjt}$$. Estimate a reliability score $$r_{sjt}\in[0,1]$$ from:
 
 - agreement between student and teacher;
 - consistency under two EEG-safe augmentations;
@@ -210,14 +210,14 @@ Use an exponential-moving-average teacher \(E_{\bar\theta}\) to obtain \(p^{T}_{
 
 Form a refined target:
 
-\[
+$$
 q_{sjt}
 =
 r_{sjt}\tilde y_{sjt}
-+(1-r_{sjt})\\operatorname{stopgrad}(p^{T}_{sjt}),
-\]
++(1-r_{sjt})\mathrm{stopgrad}(p^{T}_{sjt}),
+$$
 
-where \(\tilde y_{sjt}\) is the available graph-aware label. When only a trial label exists, it is treated as a weak prior rather than exact local truth.
+where $$\tilde y_{sjt}$$ is the available graph-aware label. When only a trial label exists, it is treated as a weak prior rather than exact local truth.
 
 Important safeguards:
 
@@ -230,15 +230,15 @@ Important safeguards:
 
 Penalize implausible local transitions using expected graph or metric distance:
 
-\[
+$$
 \mathcal{L}_{\mathrm{temp}}
 =
 \sum_t (1-g_{sjt})
 \mathbb{E}_{c\sim p_{sjt},\,c'\sim p_{sj,t+1}}
 [d(c,c')^2],
-\]
+$$
 
-where \(g_{sjt}\) is a change-point gate.
+where $$g_{sjt}$$ is a change-point gate.
 
 The gate can use:
 
@@ -251,7 +251,7 @@ This prevents uniform smoothing from erasing real emotional transitions.
 
 ## 7. Overall Objective
 
-\[
+$$
 \mathcal{L}
 =
 \mathcal{L}_{\mathrm{bag}}
@@ -261,7 +261,7 @@ This prevents uniform smoothing from erasing real emotional transitions.
 +\lambda_{\mathrm{graph}}\mathcal{L}_{\mathrm{graph}}
 +\lambda_{\mathrm{ind}}\mathcal{L}_{\mathrm{shrink}}
 +\lambda_{\mathrm{cal}}\mathcal{L}_{\mathrm{cal}}.
-\]
+$$
 
 The first implementation should avoid adding every term at once. Build in this order:
 
@@ -560,7 +560,7 @@ Review failures as well as successes. Do not select examples after seeing which 
 - Report mean, standard deviation, and 95% confidence intervals over subjects/folds.
 - Use paired Wilcoxon signed-rank or a justified hierarchical/mixed-effects model for paired subject results.
 - Correct families of comparisons with Holm's procedure.
-- Report effect sizes, not only \(p\)-values.
+- Report effect sizes, not only $$p$$-values.
 - Predeclare one primary metric per task:
   - SEED-V: subject-wise macro F1;
   - REFED: subject-wise concordance correlation or MAE for dynamic valence-arousal.

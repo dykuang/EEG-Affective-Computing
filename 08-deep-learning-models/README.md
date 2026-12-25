@@ -79,7 +79,7 @@ This chapter provides a comprehensive survey of deep learning architectures appl
 
 | Aspect | Discriminative Models | Generative Models |
 |---|---|---|
-| **Objective** | $$P(y|x)$$ — predict label given EEG | $$P(x)$$ or $$P(x,y)$$ — model EEG distribution |
+| **Objective** | $$P(y\mid x)$$ — predict label given EEG | $$P(x)$$ or $$P(x,y)$$ — model EEG distribution |
 | **Output** | Emotion class or regression value | Generated EEG, latent representation, or label |
 | **Data augmentation** | External methods needed | Built-in generation capability |
 | **Interpretability** | Attention maps, feature importance | Latent space traversal, factor disentanglement |
