@@ -136,11 +136,13 @@ Convert a hard class label $$y$$ into a graph-aware soft target:
 $$
 \tilde{y}_c =
 (1-\epsilon)\mathbf{1}[c=y]
-+\epsilon\frac{\exp(-d_G(y,c)^2/\tau_G)}
++\epsilon\frac{\mathbf{1}[c\ne y]\exp(-d_G(y,c)^2/\tau_G)}
 {\sum_{k\ne y}\exp(-d_G(y,k)^2/\tau_G)}.
-$$
+$
 
-This differs from uniform label smoothing because nearby emotions receive more probability than distant emotions.
+Here $0\le\epsilon\le1$ and $\tau_G>0$. The true class receives exactly $1-\epsilon$, and the remaining mass $\epsilon$ is distributed only among non-target classes, so $\sum_c\tilde{y}_c=1$. This differs from uniform label smoothing because nearby non-target emotions receive more probability than distant ones.
+
+For implementation, use a numerically stable masked softmax over the non-target logits, then add the true-class mass separately. For positive smoothing, require at least one finite non-target graph distance per row; unreachable classes receive zero weight. Reject invalid all-masked rows rather than silently generating invalid targets. With zero smoothing, return the original one-hot target directly. Assert that each target row is finite, nonnegative, and sums to one.
 
 ### Continuous labels
 
